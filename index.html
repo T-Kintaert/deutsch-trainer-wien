@@ -135,7 +135,10 @@ input[type=search],input[type=text]{font:inherit;width:100%;padding:10px 12px;bo
 /* Riesenrad dreht sich langsam bei Maus darüber oder Antippen; Gondeln bleiben aufrecht */
 .logo .wh{transform-origin:24px 21px;animation:whspin 14s linear infinite paused}
 .logo .wh rect{transform-box:fill-box;transform-origin:center;animation:whspin 14s linear infinite reverse paused}
-.logo:hover .wh,.logo:hover .wh rect,.logo.spin .wh,.logo.spin .wh rect{animation-play-state:running}
+.logo.spin .wh,.logo.spin .wh rect{animation-play-state:running}
+/* Maus-Drehung nur auf Geräten mit echter Maus; am Handy bleibt ":hover" nach dem Antippen sonst hängen */
+@media (hover:hover) and (pointer:fine){.logo:hover .wh,.logo:hover .wh rect{animation-play-state:running}}
+.logo{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @keyframes whspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.logo .wh,.logo .wh rect{animation:none}}
 </style>
